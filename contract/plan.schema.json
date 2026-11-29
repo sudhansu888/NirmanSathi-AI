@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nirmansathi.app/schemas/plan.schema.json",
+  "title": "NirmanSathi PlanData Contract",
+  "description": "Canonical schema for architectural floor plan data. Single source of truth.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "units",
+    "plot",
+    "setbacks",
+    "rooms",
+    "doors",
+    "windows",
+    "stairs",
+    "confirmation"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "projectName": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "municipalBody": {
+      "type": "string"
+    },
+    "units": {
+      "type": "string",
+      "enum": ["m"]
+    },
+    "plot": {
+      "type": "object",
+      "required": ["width_m", "depth_m", "total_area_m2", "north_azimuth_deg"],
+      "properties": {
+        "width_m": { "type": "number", "minimum": 1.0 },
+        "depth_m": { "type": "number", "minimum": 1.0 },
+        "total_area_m2": { "type": "number", "minimum": 1.0 },
+        "north_azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "front_facing": { "type": "string" },
+        "abutting_road_width_m": { "type": "number", "minimum": 1.0 }
+      }
+    },
+    "setbacks": {
+      "type": "object",
+      "required": ["front_m", "rear_m", "side1_m", "side2_m"],
+      "properties": {
+        "front_m": { "type": "number", "minimum": 0 },
+        "rear_m": { "type": "number", "minimum": 0 },
+        "side1_m": { "type": "number", "minimum": 0 },
+        "side2_m": { "type": "number", "minimum": 0 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "floor", "length_m", "width_m", "area_m2"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["habitable", "kitchen", "bath_wc", "wc_only", "bath_only", "circulation", "balcony", "utility"]
+          },
+          "floor": { "type": "integer", "minimum": 0 },
+          "length_m": { "type": "number", "minimum": 0.5 },
+          "width_m": { "type": "number", "minimum": 0.5 },
+          "area_m2": { "type": "number", "minimum": 0.5 },
+          "ceiling_height_m": { "type": "number", "minimum": 1.8 },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "doors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "connected_rooms", "width_m", "height_m"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "connected_rooms": { "type": "array", "items": { "type": "string" } },
+          "width_m": { "type": "number", "minimum": 0.4 },
+          "height_m": { "type": "number", "minimum": 1.5 },
+          "wall_side": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "room_id", "width_m", "height_m", "glazing_area_m2", "facing_direction", "azimuth_deg"],
+        "properties": {
+          "id": { "type": "string" },
+          "room_id": { "type": "string" },
+          "width_m": { "type": "number", "minimum": 0.2 },
+          "height_m": { "type": "number", "minimum": 0.2 },
+          "glazing_area_m2": { "type": "number", "minimum": 0.04 },
+          "facing_direction": { "type": "string" },
+          "azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+          "external": { "type": "boolean" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "flight_width_m", "riser_m", "tread_m", "headroom_m"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "flight_width_m": { "type": "number", "minimum": 0.5 },
+          "riser_m": { "type": "number", "minimum": 0.05 },
+          "tread_m": { "type": "number", "minimum": 0.1 },
+          "headroom_m": { "type": "number", "minimum": 1.8 },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "required": ["status", "confirmedByOwner"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "rejected"]
+        },
+        "confirmedByOwner": { "type": "boolean" },
+        "confirmedAt": { "type": "string" },
+        "confirmedByUserId": { "type": "string" }
+      }
+    }
+  }
+}

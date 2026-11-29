@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nirmansathi.app/schemas/finding.schema.json",
+  "title": "NirmanSathi Finding Contract",
+  "description": "Canonical schema for rule check findings with mandatory four-part structure and audit traceability.",
+  "type": "object",
+  "required": [
+    "id",
+    "check_id",
+    "rule_id",
+    "target_id",
+    "target_name",
+    "label",
+    "outcome",
+    "plain_reason",
+    "source_document",
+    "clause_reference",
+    "builder_question",
+    "timestamp"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "check_id": {
+      "type": "string",
+      "enum": [
+        "check_room_dimensions",
+        "check_window_ventilation",
+        "check_bath_kitchen_vent",
+        "check_staircase_safety",
+        "check_boundary_setbacks",
+        "check_solar_thermal_orientation"
+      ]
+    },
+    "rule_id": { "type": "string" },
+    "target_id": { "type": "string" },
+    "target_name": { "type": "string" },
+    "label": {
+      "type": "string",
+      "enum": ["Must fix", "Ask engineer", "Looks fine"]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["PASS", "POTENTIAL_ISSUE", "NEEDS_INFORMATION", "NOT_APPLICABLE"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "info"]
+    },
+    "plain_reason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "source_document": {
+      "type": "string",
+      "minLength": 5
+    },
+    "clause_reference": {
+      "type": "string"
+    },
+    "builder_question": {
+      "type": "string",
+      "minLength": 10
+    },
+    "calculation_details": {
+      "type": "object"
+    },
+    "timestamp": {
+      "type": "string"
+    }
+  }
+}

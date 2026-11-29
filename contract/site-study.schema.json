@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nirmansathi.app/schemas/site-study.schema.json",
+  "title": "NirmanSathi SiteStudy Contract",
+  "description": "Canonical schema for environmental context, live air quality, site photos, and solar trajectory.",
+  "type": "object",
+  "required": [
+    "plot_id",
+    "project_id",
+    "photos",
+    "answers",
+    "sun_path",
+    "created_at"
+  ],
+  "properties": {
+    "plot_id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "coordinates": {
+      "type": "object",
+      "required": ["latitude", "longitude"],
+      "properties": {
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["side", "file_url"],
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "front_road",
+              "north_boundary",
+              "south_boundary",
+              "east_boundary",
+              "west_boundary",
+              "neighbor_structures",
+              "waterlogging_plinth",
+              "compass"
+            ]
+          },
+          "file_url": { "type": "string" },
+          "caption": { "type": "string" }
+        }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "required": ["monsoon_waterlogging", "road_traffic_noise", "prevailing_breeze"],
+      "properties": {
+        "monsoon_waterlogging": { "type": "boolean" },
+        "road_traffic_noise": {
+          "type": "string",
+          "enum": ["low", "moderate", "heavy"]
+        },
+        "prevailing_breeze": { "type": "string" }
+      }
+    },
+    "air_quality": {
+      "type": "object",
+      "required": ["aqi", "category", "dominant_pollutant"],
+      "properties": {
+        "aqi": { "type": "number", "minimum": 0 },
+        "category": { "type": "string" },
+        "dominant_pollutant": { "type": "string" },
+        "concentration": { "type": "string" },
+        "architectural_hint": { "type": "string" }
+      }
+    },
+    "sun_path": {
+      "type": "object",
+      "required": ["latitude", "longitude", "peak_west_heat_hours"],
+      "properties": {
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "peak_west_heat_hours": { "type": "string" }
+      }
+    },
+    "created_at": { "type": "string" }
+  }
+}

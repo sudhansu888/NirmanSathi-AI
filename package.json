@@ -1,0 +1,20 @@
+{
+  "name": "nirmansathi-monorepo",
+  "version": "1.0.0",
+  "description": "NirmanSathi - AI Second Opinion Platform for Homeowners",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "app",
+    "server"
+  ],
+  "scripts": {
+    "validate:contract": "node scripts/validate-contract.js",
+    "check:sample": "node scripts/check-sample.js",
+    "test": "node scripts/run-tests.js",
+    "audit:safety": "node scripts/safety-audit.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

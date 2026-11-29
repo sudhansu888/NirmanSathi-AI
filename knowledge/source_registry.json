@@ -1,0 +1,57 @@
+{
+  "registry_version": "1.0.0",
+  "updated_at": "2026-11-20",
+  "sources": [
+    {
+      "source_id": "SRC_KMC_2009",
+      "jurisdiction": "Kolkata, West Bengal, India",
+      "authority": "Kolkata Municipal Corporation",
+      "document_name": "The Kolkata Municipal Corporation (Building) Rules, 2009",
+      "edition": "2009 with 2015 amendments",
+      "effective_date": "2009-01-01",
+      "document_type": "Municipal Statutory Bylaws",
+      "coverage": [
+        "Rule 50: Habitable Rooms",
+        "Rule 51: Kitchens",
+        "Rule 52: Bathrooms and Water Closets",
+        "Rule 54: Lighting and Ventilation",
+        "Rule 58: Staircases",
+        "Rule 62: Minimum Open Spaces and Setbacks"
+      ],
+      "verification_status": "VERIFIED_PRIMARY_SOURCE",
+      "file_path": "knowledge/sources/kmc/kmc_building_rules.txt"
+    },
+    {
+      "source_id": "SRC_NBC_2016",
+      "jurisdiction": "National (India)",
+      "authority": "Bureau of Indian Standards (BIS)",
+      "document_name": "National Building Code of India 2016 (SP 7)",
+      "edition": "2016",
+      "effective_date": "2016-12-01",
+      "document_type": "National Code / Model Standard",
+      "coverage": [
+        "Part 3, Clause 4.12: Habitable Rooms",
+        "Part 3, Clause 4.13: Kitchens",
+        "Part 3, Clause 4.14: Lighting and Ventilation",
+        "Part 4, Clause 4.8: Occupant Egress and Staircases"
+      ],
+      "verification_status": "VERIFIED_PRIMARY_SOURCE",
+      "file_path": "knowledge/sources/nbc/nbc_2016_extracts.txt"
+    },
+    {
+      "source_id": "SRC_ENS_2021",
+      "jurisdiction": "National (India - Warm-Humid Climate Zone 3)",
+      "authority": "Bureau of Energy Efficiency (BEE), Ministry of Power",
+      "document_name": "Eco-Niwas Samhita 2021 (Energy Conservation Building Code for Residential Buildings)",
+      "edition": "2021",
+      "effective_date": "2021-09-01",
+      "document_type": "National Residential Energy Standard",
+      "coverage": [
+        "Section 4.2: Natural Ventilation Potential & Window-to-Floor Area Ratio",
+        "Section 4.3: Solar Heat Gain & Fenestration Orientation"
+      ],
+      "verification_status": "VERIFIED_PRIMARY_SOURCE",
+      "file_path": "knowledge/sources/ens/eco_niwas_samhita.txt"
+    }
+  ]
+}

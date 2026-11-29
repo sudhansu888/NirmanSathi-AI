@@ -1,0 +1,94 @@
+{
+  "test_suite": "NirmanSathi Ground Truth Answer Key",
+  "plan_id": "kolkata_res_001",
+  "city": "Kolkata",
+  "planted_errors_count": 4,
+  "planted_errors": [
+    {
+      "error_id": "ERR_BATH_VENTILATION",
+      "check_name": "Bathroom and Kitchen Ventilation",
+      "target_id": "room_bath_01",
+      "expected_finding": {
+        "label": "Must fix",
+        "plain_reason": "Attached Bathroom has no exterior window or ventilation shaft opening to the outside air, which will trap moisture and cause foul odor build-up.",
+        "source_document": "Kolkata Municipal Corporation Building Rules, Rule 54(3)",
+        "builder_question": "Can we add a 0.3 m² high-level louvered window on the rear wall or provide an open-to-sky ventilation shaft of minimum 1.2 m × 1.0 m for this bathroom?"
+      }
+    },
+    {
+      "error_id": "ERR_STAIRCASE_SAFETY",
+      "check_name": "Staircase Width, Riser, and Tread",
+      "target_id": "stair_main_01",
+      "expected_finding": {
+        "label": "Must fix",
+        "plain_reason": "The staircase tread is 0.22 m (220 mm) which is narrower than the 0.25 m (250 mm) safety minimum, the riser is 0.20 m (200 mm) which exceeds the 0.19 m (190 mm) limit, and flight width is 0.85 m which is below the 1.0 m requirement. This poses a serious trip hazard, especially for elders and children.",
+        "source_document": "Kolkata Municipal Corporation Building Rules, Rule 58(1-3) & NBC 2016 Part 4 Clause 4.8",
+        "builder_question": "Can we redesign the stair flight to provide a minimum 1.0 m clear width, 0.25 m tread depth, and risers not exceeding 0.19 m?"
+      }
+    },
+    {
+      "error_id": "ERR_SOLAR_HEAT_INGRESS",
+      "check_name": "Window Direction and Solar Heat Ingress",
+      "target_id": "room_bedroom_01",
+      "expected_finding": {
+        "label": "Must fix",
+        "plain_reason": "Master Bedroom has its only window facing due West (270° azimuth) with no cross-ventilation or deep exterior shading, causing severe afternoon solar heat ingress and high bedroom temperatures.",
+        "source_document": "Eco-Niwas Samhita 2021, Section 4.3 (Solar Heat Gain & Fenestration Orientation)",
+        "builder_question": "Can we add an exterior concrete chhajja overhang of at least 0.6 m or provide a secondary window on the North or South wall to enable cross-ventilation?"
+      }
+    },
+    {
+      "error_id": "ERR_REAR_SETBACK",
+      "check_name": "Boundary Setbacks",
+      "target_id": "setbacks.rear_m",
+      "expected_finding": {
+        "label": "Must fix",
+        "plain_reason": "The rear boundary setback is 1.2 m, which is less than the mandatory minimum 2.0 m clear rear open space required for residential buildings in Kolkata.",
+        "source_document": "Kolkata Municipal Corporation Building Rules, Rule 62(2)",
+        "builder_question": "Can the building footprint be shifted forward or adjusted to maintain a minimum 2.0 m clear rear setback across the plot width?"
+      }
+    }
+  ],
+  "expected_compliant_checks": [
+    {
+      "check_name": "Room Minimum Area and Width",
+      "target_id": "room_living_01",
+      "expected_finding": {
+        "label": "Looks fine",
+        "plain_reason": "Living Room provides 16.2 m² area and 3.6 m clear width, comfortably exceeding the 9.5 m² area and 2.4 m width requirements.",
+        "source_document": "Kolkata Municipal Corporation Building Rules, Rule 50",
+        "builder_question": "Does this spacious layout allow your planned furniture and seating arrangement comfortably?"
+      }
+    },
+    {
+      "check_name": "Room Minimum Area and Width",
+      "target_id": "room_kitchen_01",
+      "expected_finding": {
+        "label": "Looks fine",
+        "plain_reason": "Kitchen provides 6.6 m² floor area and 2.2 m clear width, exceeding the minimum 4.5 m² and 1.8 m requirements.",
+        "source_document": "Kolkata Municipal Corporation Building Rules, Rule 51",
+        "builder_question": "Is the counter and sink layout optimized for your cooking workflow?"
+      }
+    },
+    {
+      "check_name": "Window Area vs Floor Area",
+      "target_id": "room_living_01",
+      "expected_finding": {
+        "label": "Looks fine",
+        "plain_reason": "Living Room window opening is 2.4 m², which is 14.8% of the floor area, comfortably exceeding the 10% minimum for natural daylight and ventilation.",
+        "source_document": "Kolkata Municipal Corporation Building Rules, Rule 54(2)",
+        "builder_question": "Would you prefer operable sliding or casement shutters for maximum breeze?"
+      }
+    },
+    {
+      "check_name": "Boundary Setbacks",
+      "target_id": "setbacks.front_m",
+      "expected_finding": {
+        "label": "Looks fine",
+        "plain_reason": "Front setback is 1.5 m, meeting the required minimum 1.2 m open space for abutting roads up to 7 m width.",
+        "source_document": "Kolkata Municipal Corporation Building Rules, Rule 62(1)",
+        "builder_question": "Does the front yard provide adequate space for vehicular access and gate swing?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "nirmansathi-gateway",
+  "version": "1.0.0",
+  "description": "NirmanSathi Cloud Run Gateway & API Server",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

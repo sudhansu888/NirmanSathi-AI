@@ -1,0 +1,15 @@
+{
+  "id": "finding_fixture_01",
+  "check_id": "check_bath_kitchen_vent",
+  "rule_id": "RULE_KMC_54_BATH_VENTILATION",
+  "target_id": "room_bath_01",
+  "target_name": "Attached Bathroom",
+  "label": "Must fix",
+  "outcome": "POTENTIAL_ISSUE",
+  "severity": "high",
+  "plain_reason": "Attached Bathroom has no exterior window or ventilation shaft opening to the outside air, trapping moisture.",
+  "source_document": "Kolkata Municipal Corporation Building Rules, Rule 54(3)",
+  "clause_reference": "Rule 54(3)",
+  "builder_question": "Can we add a 0.3 m² high-level louvered window or provide an open-to-sky ventilation shaft?",
+  "timestamp": "2026-11-20T12:00:00Z"
+}

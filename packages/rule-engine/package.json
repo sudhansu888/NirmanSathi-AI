@@ -1,0 +1,11 @@
+{
+  "name": "@nirmansathi/rule-engine",
+  "version": "1.0.0",
+  "description": "Deterministic building rules engine for NirmanSathi",
+  "main": "src/engine.ts",
+  "types": "src/engine.ts",
+  "private": true,
+  "dependencies": {
+    "@nirmansathi/shared-contract": "*"
+  }
+}

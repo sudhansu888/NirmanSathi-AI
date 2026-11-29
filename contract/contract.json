@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NirmanSathi Data Contract",
+  "description": "Canonical schemas for PlanData, Finding, and PlanVersion",
+  "definitions": {
+    "PlotData": {
+      "type": "object",
+      "required": ["width_m", "depth_m", "total_area_m2", "north_azimuth_deg", "front_facing", "abutting_road_width_m"],
+      "properties": {
+        "width_m": { "type": "number", "minimum": 1.0 },
+        "depth_m": { "type": "number", "minimum": 1.0 },
+        "total_area_m2": { "type": "number", "minimum": 1.0 },
+        "north_azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "front_facing": { "type": "string" },
+        "abutting_road_width_m": { "type": "number", "minimum": 1.0 }
+      }
+    },
+    "RoomData": {
+      "type": "object",
+      "required": ["id", "name", "type", "floor", "length_m", "width_m", "area_m2", "ceiling_height_m", "confidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["habitable", "kitchen", "bath_wc", "wc_only", "bath_only", "circulation", "balcony", "utility"] },
+        "floor": { "type": "integer", "minimum": 0 },
+        "length_m": { "type": "number", "minimum": 0.5 },
+        "width_m": { "type": "number", "minimum": 0.5 },
+        "area_m2": { "type": "number", "minimum": 0.5 },
+        "ceiling_height_m": { "type": "number", "minimum": 1.8 },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "DoorData": {
+      "type": "object",
+      "required": ["id", "name", "connected_rooms", "width_m", "height_m", "wall_side", "confidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "connected_rooms": { "type": "array", "items": { "type": "string" } },
+        "width_m": { "type": "number", "minimum": 0.5 },
+        "height_m": { "type": "number", "minimum": 1.5 },
+        "wall_side": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "WindowData": {
+      "type": "object",
+      "required": ["id", "room_id", "width_m", "height_m", "glazing_area_m2", "facing_direction", "azimuth_deg", "external", "confidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "room_id": { "type": "string" },
+        "width_m": { "type": "number", "minimum": 0.2 },
+        "height_m": { "type": "number", "minimum": 0.2 },
+        "glazing_area_m2": { "type": "number", "minimum": 0.05 },
+        "facing_direction": { "type": "string" },
+        "azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "external": { "type": "boolean" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "StaircaseData": {
+      "type": "object",
+      "required": ["id", "flight_width_m", "riser_m", "tread_m", "headroom_m", "confidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "flight_width_m": { "type": "number" },
+        "riser_m": { "type": "number" },
+        "tread_m": { "type": "number" },
+        "headroom_m": { "type": "number" },
+        "confidence": { "type": "number" }
+      }
+    },
+    "SetbacksData": {
+      "type": "object",
+      "required": ["front_m", "rear_m", "side1_m", "side2_m", "confidence"],
+      "properties": {
+        "front_m": { "type": "number" },
+        "rear_m": { "type": "number" },
+        "side1_m": { "type": "number" },
+        "side2_m": { "type": "number" },
+        "confidence": { "type": "number" }
+      }
+    },
+    "Finding": {
+      "type": "object",
+      "required": ["id", "check_id", "target_id", "target_name", "label", "plain_reason", "source_document", "builder_question"],
+      "properties": {
+        "id": { "type": "string" },
+        "check_id": { "type": "string" },
+        "target_id": { "type": "string" },
+        "target_name": { "type": "string" },
+        "label": { "type": "string", "enum": ["Must fix", "Ask engineer", "Looks fine"] },
+        "plain_reason": { "type": "string" },
+        "source_document": { "type": "string" },
+        "builder_question": { "type": "string" }
+      }
+    },
+    "PlanVersion": {
+      "type": "object",
+      "required": ["version_id", "version_number", "timestamp", "parent_version_id", "change_summary", "accepted_fix_ids", "plan_data", "findings_snapshot"],
+      "properties": {
+        "version_id": { "type": "string" },
+        "version_number": { "type": "integer" },
+        "timestamp": { "type": "string" },
+        "parent_version_id": { "type": ["string", "null"] },
+        "change_summary": { "type": "string" },
+        "accepted_fix_ids": { "type": "array", "items": { "type": "string" } },
+        "plan_data": { "$ref": "#/definitions/PlanData" },
+        "findings_snapshot": { "type": "array", "items": { "$ref": "#/definitions/Finding" } }
+      }
+    },
+    "PlanData": {
+      "type": "object",
+      "required": ["plan_id", "project_name", "city", "plot", "setbacks", "rooms", "doors", "windows", "stairs"],
+      "properties": {
+        "plan_id": { "type": "string" },
+        "project_name": { "type": "string" },
+        "city": { "type": "string" },
+        "municipal_body": { "type": "string" },
+        "plot": { "$ref": "#/definitions/PlotData" },
+        "setbacks": { "$ref": "#/definitions/SetbacksData" },
+        "rooms": { "type": "array", "items": { "$ref": "#/definitions/RoomData" } },
+        "doors": { "type": "array", "items": { "$ref": "#/definitions/DoorData" } },
+        "windows": { "type": "array", "items": { "$ref": "#/definitions/WindowData" } },
+        "ventilation_shafts": { "type": "array" },
+        "stairs": { "type": "array", "items": { "$ref": "#/definitions/StaircaseData" } }
+      }
+    }
+  }
+}

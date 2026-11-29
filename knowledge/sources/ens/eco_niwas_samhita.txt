@@ -1,0 +1,18 @@
+================================================================================
+ECO-NIWAS SAMHITA 2021 (ENS 2021)
+ENERGY CONSERVATION BUILDING CODE FOR RESIDENTIAL BUILDINGS
+BUREAU OF ENERGY EFFICIENCY (BEE), MINISTRY OF POWER, GOVT OF INDIA
+================================================================================
+
+SECTION 4.2: NATURAL VENTILATION POTENTIAL & WINDOW-TO-FLOOR RATIO (WFR)
+4.2.1 In warm-humid climates (Zone 3, including Kolkata, West Bengal), natural ventilation is crucial for thermal comfort during transitional seasons and night-time cooling.
+4.2.2 Minimum Window-to-Floor Area Ratio (WFR): The total openable area of fenestration must be at least 10% to 12.5% of the carpet floor area.
+
+SECTION 4.3: SOLAR HEAT GAIN COEFFICIENT (SHGC) & FACADE ORIENTATION
+4.3.1 West-Facing Fenestration Vulnerability:
+Fenestration (windows and glazed doors) directly facing West (azimuth angles 240° to 300°) receives peak solar radiation during the hottest afternoon hours (14:00 hrs to 17:00 hrs), coinciding with the daily maximum outdoor ambient air temperature.
+4.3.2 Bedrooms with exclusive West-facing unshaded glazing experience intense internal heat build-up, resulting in severe nighttime thermal discomfort and excessive air conditioning cooling loads.
+4.3.3 Mandatory Recommendations for West-Facing Rooms:
+(a) Avoid placing master bedrooms with single unshaded West windows without cross-ventilation.
+(b) Provide deep external horizontal/vertical overhangs (chhajjas >= 0.6 m) or exterior louvers.
+(c) Provide secondary north-facing or south-facing window openings to enable cross-ventilation.

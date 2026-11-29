@@ -1,0 +1,55 @@
+{
+  "version_id": "v1",
+  "version_number": 1,
+  "parent_version_id": null,
+  "timestamp": "2026-11-20T12:00:00Z",
+  "owner_id": "user_fixture_01",
+  "change_summary": "Initial confirmed plan version",
+  "accepted_fix_ids": [],
+  "plan_data": {
+    "schemaVersion": "1.0.0",
+    "projectId": "fixture_valid_01",
+    "projectName": "Standard G+1 Residential Fixture",
+    "city": "Kolkata",
+    "municipalBody": "Kolkata Municipal Corporation",
+    "units": "m",
+    "plot": {
+      "width_m": 12.0,
+      "depth_m": 18.0,
+      "total_area_m2": 216.0,
+      "north_azimuth_deg": 0.0,
+      "front_facing": "North",
+      "abutting_road_width_m": 7.0
+    },
+    "setbacks": {
+      "front_m": 1.8,
+      "rear_m": 2.5,
+      "side1_m": 1.5,
+      "side2_m": 1.5,
+      "confidence": 0.98
+    },
+    "rooms": [
+      {
+        "id": "room_living_fix",
+        "name": "Living Room",
+        "type": "habitable",
+        "floor": 0,
+        "length_m": 5.0,
+        "width_m": 4.0,
+        "area_m2": 20.0,
+        "ceiling_height_m": 2.9,
+        "confidence": 0.99
+      }
+    ],
+    "doors": [],
+    "windows": [],
+    "stairs": [],
+    "confirmation": {
+      "status": "confirmed",
+      "confirmedByOwner": true,
+      "confirmedAt": "2026-11-20T12:00:00Z",
+      "confirmedByUserId": "user_fixture_01"
+    }
+  },
+  "findings_snapshot": []
+}

@@ -1,0 +1,39 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: nirmansathi-backend
+  labels:
+    cloud.googleapis.com/location: asia-south1
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: '0'
+        autoscaling.knative.dev/maxScale: '5'
+        run.googleapis.com/cpu-throttling: 'true'
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      containers:
+      - image: gcr.io/praxis-gantry-515316-d6/nirmansathi-gateway:latest
+        resources:
+          limits:
+            cpu: '1000m'
+            memory: '1024Mi'
+        env:
+        - name: NODE_ENV
+          value: 'production'
+        - name: DAILY_SPENDING_CALLS_CAP
+          value: '500'
+        - name: RATE_LIMIT_MAX_REQUESTS
+          value: '30'
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gemini-api-key
+              key: latest
+        - name: GOOGLE_MAPS_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: maps-api-key
+              key: latest

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "fixture_invalid_missing",
+  "units": "m",
+  "plot": {
+    "width_m": 10.0,
+    "depth_m": 15.0,
+    "total_area_m2": 150.0,
+    "north_azimuth_deg": 0.0
+  }
+}

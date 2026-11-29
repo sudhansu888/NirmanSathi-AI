@@ -1,0 +1,27 @@
+================================================================================
+NATIONAL BUILDING CODE OF INDIA 2016 (NBC 2016)
+EXTRACTS: PART 3 (DEVELOPMENT CONTROL RULES) & PART 4 (FIRE AND LIFE SAFETY)
+================================================================================
+
+PART 3: DEVELOPMENT CONTROL RULES AND GENERAL BUILDING REQUIREMENTS
+
+CLAUSE 4.12: HABITABLE ROOM REQUIREMENTS
+4.12.1 Size: No habitable room in a residential building shall have a floor area of less than 9.5 m², with a minimum width of 2.4 m. In two-roomed tenements, one room may be not less than 9.5 m² and the second room not less than 7.5 m² with minimum width 2.1 m.
+4.12.2 Height: Minimum clear headroom of 2.75 m from finished floor to ceiling.
+
+CLAUSE 4.13: KITCHEN REQUIREMENTS
+4.13.1 Size: Minimum floor area 5.0 m² with a minimum width of 1.8 m. Where a separate dining area is provided, kitchen area may be reduced to 4.5 m².
+
+CLAUSE 4.14: LIGHTING AND VENTILATION
+4.14.1 Aggregate Openings: The aggregate area of openings including windows and glazed doors, opening directly into external open space, shall be not less than:
+- 1/10th of floor area in dry/temperate regions;
+- 1/8th of floor area in warm-humid regions (such as eastern coastal plains).
+4.14.3 Sanitary Accommodation: Every bathroom and water closet shall be provided with light and natural ventilation by an opening into the exterior air having an area of not less than 0.3 m², or by an approved ventilation shaft not less than 1.2 m in any horizontal dimension.
+
+PART 4: FIRE AND LIFE SAFETY
+
+CLAUSE 4.8: OCCUPANT EGRESS AND STAIRCASES (RESIDENTIAL BUILDINGS)
+4.8.1 Minimum Width: Staircases serving low-rise residential occupancies shall have a minimum clear flight width of 1.0 m (0.9 m for internal staircase within a single residential dwelling).
+4.8.2 Maximum Riser: Maximum height of riser shall be 190 mm (0.19 m).
+4.8.3 Minimum Tread: Minimum horizontal tread width shall be 250 mm (0.25 m) excluding nosing.
+4.8.4 Headroom: Minimum vertical clearance shall be 2.2 m measured from the pitch line.

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "fixture_valid_01",
+  "projectName": "Standard G+1 Residential Fixture",
+  "city": "Kolkata",
+  "municipalBody": "Kolkata Municipal Corporation",
+  "units": "m",
+  "plot": {
+    "width_m": 12.0,
+    "depth_m": 18.0,
+    "total_area_m2": 216.0,
+    "north_azimuth_deg": 0.0,
+    "front_facing": "North",
+    "abutting_road_width_m": 7.0
+  },
+  "setbacks": {
+    "front_m": 1.8,
+    "rear_m": 2.5,
+    "side1_m": 1.5,
+    "side2_m": 1.5,
+    "confidence": 0.98
+  },
+  "rooms": [
+    {
+      "id": "room_living_fix",
+      "name": "Living Room",
+      "type": "habitable",
+      "floor": 0,
+      "length_m": 5.0,
+      "width_m": 4.0,
+      "area_m2": 20.0,
+      "ceiling_height_m": 2.9,
+      "confidence": 0.99
+    },
+    {
+      "id": "room_kitchen_fix",
+      "name": "Kitchen",
+      "type": "kitchen",
+      "floor": 0,
+      "length_m": 3.2,
+      "width_m": 2.5,
+      "area_m2": 8.0,
+      "ceiling_height_m": 2.9,
+      "confidence": 0.97
+    }
+  ],
+  "doors": [
+    {
+      "id": "door_main_fix",
+      "name": "Main Entrance Door",
+      "connected_rooms": ["exterior", "room_living_fix"],
+      "width_m": 1.1,
+      "height_m": 2.1,
+      "wall_side": "North",
+      "confidence": 0.98
+    }
+  ],
+  "windows": [
+    {
+      "id": "win_living_fix",
+      "room_id": "room_living_fix",
+      "width_m": 2.2,
+      "height_m": 1.4,
+      "glazing_area_m2": 3.08,
+      "facing_direction": "North",
+      "azimuth_deg": 0.0,
+      "external": true,
+      "confidence": 0.97
+    }
+  ],
+  "stairs": [
+    {
+      "id": "stair_fix",
+      "name": "Main Staircase",
+      "flight_width_m": 1.1,
+      "riser_m": 0.17,
+      "tread_m": 0.28,
+      "headroom_m": 2.3,
+      "confidence": 0.96
+    }
+  ],
+  "confirmation": {
+    "status": "confirmed",
+    "confirmedByOwner": true,
+    "confirmedAt": "2026-11-20T12:00:00Z",
+    "confirmedByUserId": "user_fixture_01"
+  }
+}
