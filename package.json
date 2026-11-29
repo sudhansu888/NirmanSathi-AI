@@ -1,7 +1,7 @@
 {
   "name": "nirmansathi-monorepo",
   "version": "1.0.0",
-  "description": "NirmanSathi - AI Second Opinion Platform for Homeowners",
+  "description": "NirmanSathi is an AI-powered building plan review platform designed to help homeowners identify potential architectural design mistakes and building regulation issues before construction begins.",
   "private": true,
   "workspaces": [
     "packages/*",
