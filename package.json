@@ -9,6 +9,8 @@
     "server"
   ],
   "scripts": {
+    "start": "node server/src/local_server.js",
+    "build": "echo 'Build ready'",
     "validate:contract": "node scripts/validate-contract.js",
     "check:sample": "node scripts/check-sample.js",
     "test": "node scripts/run-tests.js",
